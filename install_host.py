@@ -165,10 +165,7 @@ def main() -> None:
     ids = find_extension_ids(dia_data)
     manifest = validate_source(source)
 
-    for extension_id in ids:
-        origin = f"chrome-extension://{extension_id}/"
-        if origin not in manifest["allowed_origins"]:
-            manifest["allowed_origins"].append(origin)
+    manifest["allowed_origins"] = [f"chrome-extension://{DEFAULT_ID}/"]
 
     print(f"Dia app: {dia_app}")
     print(f"Dia data: {dia_data}")
@@ -180,11 +177,18 @@ def main() -> None:
 
     if target.is_symlink():
         fail("Dia's existing host file is a symlink. Inspect it manually before replacing it.")
-    if target.is_file() and read_json(target) == manifest:
-        print("Status: Dia's manifest is already correct; no changes needed.")
-        return
-    if target.exists() and not target.is_file():
-        fail("Dia's destination exists but is not a regular file.")
+    if target.exists():
+        if not target.is_file():
+            fail("Dia's destination exists but is not a regular file.")
+        try:
+            existing = json.loads(target.read_text(encoding="utf-8"))
+        except (ValueError, RecursionError):
+            existing = None
+        except OSError as exc:
+            fail(f"Cannot read Dia's existing manifest from {target}: {exc}")
+        if existing == manifest:
+            print("Status: Dia's manifest is already correct; no changes needed.")
+            return
     if not args.apply:
         print("Status: installation needed. Re-run with --apply to back up and install.")
         return

@@ -40,7 +40,7 @@ python3 install_host.py
 python3 install_host.py --apply
 ```
 
-辅助程序会验证 JSON 和代理程序，按需创建 Dia 的 `NativeMessagingHosts` 目录，并写入 `com.8bit.bitwarden.json`。如果 Dia 原本已有内容不同的清单，会**先**在同一目录建立带时间戳的 `.backup-*` 备份，再替换目标。内容相同时重复运行不会修改文件；Chrome 的来源文件始终不会被编辑。
+辅助程序会验证 JSON 和代理程序，按需创建 Dia 的 `NativeMessagingHosts` 目录，并写入 `com.8bit.bitwarden.json`。如果 Dia 现有的清单内容不同或已损坏，会**先**在同一目录建立带时间戳的 `.backup-*` 备份，再替换目标。内容相同时重复运行不会修改文件；Chrome 的来源文件始终不会被编辑。
 
 清单有变化后，请**完全退出 Dia，再重新打开**。
 
@@ -76,7 +76,7 @@ python3 install_host.py --apply
 | Dia 的扩展权限 | 只能在你点击后，通过 Dia 的提示授予 |
 | Bitwarden 密码库、扩展文件、浏览器 `Secure Preferences` | 辅助程序不读取或修改 |
 
-辅助程序会复制 Chrome 清单的字段；只有当 Dia 中找到的 Bitwarden 扩展来源未列于 `allowed_origins` 时才补上。它还会确认 `desktop_proxy` 可执行、位于 `Bitwarden.app` 中，且具有有效的 Bitwarden Inc. macOS 代码签名。它**不会**复制 Chrome 的扩展授权状态：权限属于各浏览器配置文件。
+辅助程序会复制 Chrome 清单的字段，并将 Dia 的 `allowed_origins` 限制为 Chrome 网上应用店的官方 Bitwarden 扩展来源。它还会确认 `desktop_proxy` 可执行、位于 `Bitwarden.app` 中，且具有有效的 Bitwarden Inc. macOS 代码签名。它**不会**复制 Chrome 的扩展授权状态：权限属于各浏览器配置文件。
 
 安装位置不标准时，可运行 `python3 install_host.py --help` 查看 `--dia-app`、`--dia-data` 和 `--chrome-manifest`。使用 `--apply` 前请仔细核对路径。
 

@@ -40,7 +40,7 @@ If it says `installation needed`, run:
 python3 install_host.py --apply
 ```
 
-The helper validates the JSON and proxy, creates Dia's `NativeMessagingHosts` directory if needed, and writes `com.8bit.bitwarden.json` there. If a different Dia manifest already exists, it saves a timestamped `.backup-*` copy beside it **before** replacing it. A second run with the same contents makes no change. The Chrome source file is never edited.
+The helper validates the JSON and proxy, creates Dia's `NativeMessagingHosts` directory if needed, and writes `com.8bit.bitwarden.json` there. If Dia's existing manifest differs or is malformed, it saves a timestamped `.backup-*` copy beside it **before** replacing it. A second run with the same contents makes no change. The Chrome source file is never edited.
 
 **Quit Dia completely and reopen it** after changing the manifest.
 
@@ -76,7 +76,7 @@ The Terminal helper cannot perform this step. Browser permissions must be reques
 | Dia extension permission | Granted only through Dia's prompt after your click |
 | Bitwarden vault, extension package, browser `Secure Preferences` | Not read or modified by the helper |
 
-The helper copies Chrome's manifest fields and adds the detected Dia Bitwarden extension origin to `allowed_origins` only if it is missing. It verifies that `desktop_proxy` is executable, belongs to `Bitwarden.app`, and has a valid Bitwarden Inc. macOS code signature. It does **not** copy Chrome's extension permission state: permissions belong to each browser profile.
+The helper copies Chrome's manifest fields and sets Dia's `allowed_origins` to the official Chrome Web Store Bitwarden extension origin only. It verifies that `desktop_proxy` is executable, belongs to `Bitwarden.app`, and has a valid Bitwarden Inc. macOS code signature. It does **not** copy Chrome's extension permission state: permissions belong to each browser profile.
 
 For nonstandard install locations, run `python3 install_host.py --help` to see `--dia-app`, `--dia-data`, and `--chrome-manifest`. Check the paths carefully before using `--apply`.
 
